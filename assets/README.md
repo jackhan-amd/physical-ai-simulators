@@ -13,3 +13,9 @@ python3 tools/assets.py verify ASSET_ID
 `fetch` requires explicit IDs and approved external storage. The tool reuses verified files and rejects mismatched files without overwriting them. Missing or unresolved license grants block automatic fetch. Content under a restricted license requires a separate explicit acceptance flag. A source-code license does not automatically license its model weights or datasets.
 
 Publisher SHA256 values identify large Hub files; Git blob IDs identify ordinary Hub files. `verify` checks the actual bytes. `COLD_ARCHIVE` means an archived local environment or asset needs restoration; it does not count as an available payload. Exact local receipts stay under the external `private/asset-receipts` directory.
+# Documentation captures
+
+`readme/` holds selected recorded benchmark outputs for the README and
+[scene gallery](../docs/benchmark-gallery.md). `readme/captures.json` records
+their provenance and hashes. These small documentation images are tracked;
+runtime source, model and dataset payloads remain external dependencies.

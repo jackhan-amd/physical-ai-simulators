@@ -1,5 +1,8 @@
 # Simulator benchmark recipes
 
+See the [benchmark scene gallery](benchmark-gallery.md) for recorded workload
+images, GPU state visualizations and capture scope.
+
 This directory contains the local study harness. Measured results, package freezes, patches, source pins and raw logs are under `../report/evidence/`. Results apply to the bounded scenes in this harness; they do not establish full robot training performance or application certification.
 
 ## Recorded target and source

@@ -2,7 +2,9 @@
 
 The repository tooling retains the original [MIT license](LICENSE) and copyright.
 Files adapted from upstream projects retain the terms in [license-exceptions.json](configs/license-exceptions.json).
-External runtime packages, containers, models and assets retain their own licenses; they are not redistributed here.
+External runtime packages, containers, models and assets retain their own licenses.
+Runtime payloads, datasets and model checkpoints are not redistributed here.
+Selected recorded output images are included as described below.
 
 | Included component or dependency | License | Original notices |
 |---|---|---|
@@ -30,3 +32,14 @@ Only the included GPU simulator stack and its dependencies are listed. GSplat is
 FluidLab has no explicit root license grant in the pinned source. Its upstream code and contextual patches are not bundled. The common `tools/fetch_sources.py fetch --engine fluidlab` command provides an explicit pinned upstream clone connection. The local integration requires source/runtime supplied with the rights holder’s permission; see [prerequisites](recipes/fluidlab/README.md).
 
 The [license manifest](configs/third-party-licenses.json) records pinned sources, original notice URLs and SHA-256 hashes. Apache notices, BSD conditions, Eigen file-specific terms and upstream attribution are retained verbatim. A source project license does not grant rights to every container component or external asset.
+
+## Documentation images
+
+`assets/readme/` contains locally recorded scene outputs and numerical
+visualizations from the benchmark workloads, plus a labeled composite figure.
+The [scene gallery](docs/benchmark-gallery.md) identifies the upstream examples,
+capture scope and adapters. The [capture manifest](assets/readme/captures.json)
+records SHA-256 hashes of the unchanged individual PNGs. Upstream notices remain
+applicable to the represented models and assets, including LIBERO's task assets
+and GSplat's supplied garden fixture. The tooling license does not replace those
+terms.

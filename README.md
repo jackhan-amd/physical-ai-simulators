@@ -4,6 +4,12 @@ GPU simulator installation recipes, bounded headless smokes and MI355X
 throughput/scalability benchmarks. Original copyright and third-party notices
 are retained.
 
+[![Six recorded MI355X simulator and rendering workloads](assets/readme/mi355x-simulator-gallery.png)](docs/benchmark-gallery.md)
+
+Actual scene replays and GPU result visualizations from six benchmarked components.
+See the [scene gallery](docs/benchmark-gallery.md) for full images, capture scope
+and source information.
+
 ## MI355X performance snapshot
 
 Measurements used one AMD Instinct MI355X (gfx950, 288 GiB), Ubuntu 24.04.5

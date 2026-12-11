@@ -1,0 +1,55 @@
+{
+  "scope": "Actual benchmark scene outputs; see docs/benchmark-gallery.md for capture scope",
+  "layout": "3 columns by 2 rows; first six entries",
+  "captures": [
+    {
+      "file": "mujoco-actual-humanoid-0100.png",
+      "sha256": "e5d02fa1f8bebd923ce75a5693bcba9df02280445569c20081faf4ca82f085b0",
+      "simulator": "MuJoCo MJWarp",
+      "scene": "Humanoid / step 100",
+      "kind": "GPU replay / offscreen rendering"
+    },
+    {
+      "file": "genesis-provided-franka-1000.png",
+      "sha256": "757c364f98ecb2f29003122b8f2feb0ae5e09ee82f17826c70a6e3a43dc67830",
+      "simulator": "Genesis World",
+      "scene": "Franka / step 1000",
+      "kind": "GPU replay / offscreen rendering"
+    },
+    {
+      "file": "instinct-provided-libero.png",
+      "sha256": "381c20bf69a23aa660a90bbcaac324efa4a9cc5155a099c0c44525e7571564c1",
+      "simulator": "Instinct Sim",
+      "scene": "LIBERO spatial task 0",
+      "kind": "Actual GPU camera observation"
+    },
+    {
+      "file": "fluidlab-provided-actual-particles.png",
+      "sha256": "71828488da687f1d876e19f6bc483b5fe569dea6b107526da4167170bb94b900",
+      "simulator": "FluidLab",
+      "scene": "MixingEnv / forward simulation",
+      "kind": "Recorded GPU particle state"
+    },
+    {
+      "file": "incflo-provided-actual-field.png",
+      "sha256": "5776456e43aa81874bf4584c4274b6a55659b76517e4384cfcca24487c3bb541",
+      "simulator": "AMReX incflo",
+      "scene": "2D lid-driven cavity",
+      "kind": "Recorded GPU velocity field"
+    },
+    {
+      "file": "gsplat-provided-garden.png",
+      "sha256": "fd588ca4539210446eb0ad2fc207e797c4c8db18082bec7e00a3610967e58498",
+      "simulator": "GSplat",
+      "scene": "Garden fixture / forward rasterization",
+      "kind": "GPU fixture rendering / untrained"
+    },
+    {
+      "file": "genesis-provided-sph-0100.png",
+      "sha256": "a3b53af9eb525bce8f789c0c1e7b4d7986e2f37d03bb66ee30a45c035ff80bc5",
+      "simulator": "Genesis World SPH",
+      "scene": "SPH / rigid coupling / step 100",
+      "kind": "GPU replay / offscreen rendering"
+    }
+  ]
+}
