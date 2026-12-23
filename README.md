@@ -10,6 +10,17 @@ Actual scene replays and GPU result visualizations from six benchmarked componen
 See the [scene gallery](docs/benchmark-gallery.md) for full images, capture scope
 and source information.
 
+## Robotics on ROCm series
+
+[Project overview and workflow](https://jackhan-amd.github.io/robotics/)
+
+| Repository | Scope |
+|---|---|
+| [robotics-simulators](https://github.com/jackhan-amd/robotics-simulators) | GPU physics, rendering and environment scaling |
+| [robotics-policies](https://github.com/jackhan-amd/robotics-policies) | Robot and driving policy inference, serving and fine-tuning |
+| [robotics-worldmodels](https://github.com/jackhan-amd/robotics-worldmodels) | Future-observation and latent-state prediction |
+| [robotics-evaluation](https://github.com/jackhan-amd/robotics-evaluation) | Action-to-environment feedback checks with pinned components |
+
 ## MI355X performance snapshot
 
 Measurements used one AMD Instinct MI355X (gfx950, 288 GiB), Ubuntu 24.04.5
