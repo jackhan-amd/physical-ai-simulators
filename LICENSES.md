@@ -43,3 +43,7 @@ records SHA-256 hashes of the unchanged individual PNGs. Upstream notices remain
 applicable to the represented models and assets, including LIBERO's task assets
 and GSplat's supplied garden fixture. The tooling license does not replace those
 terms.
+
+## BAM integration dependencies
+
+The optional BAM recipe fetches external Apache-2.0 projects: [Rhoban/BAM](https://github.com/Rhoban/bam/blob/xl330m288t-mg-rl/LICENSE), [mjlab](https://github.com/mujocolab/mjlab/blob/v1.3.0/LICENSE), [AMD Warp](https://github.com/AMD-Ecosystem/warp/blob/amd-integration/LICENSE.md) and [AMD MuJoCo Warp](https://github.com/AMD-Ecosystem/mujoco_warp/blob/amd-integration/LICENSE). Their source and parameter files retain upstream notices. No third-party source or motor parameters are copied into this repository.
