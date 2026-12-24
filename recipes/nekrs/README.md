@@ -29,7 +29,7 @@ This recipe builds and runs sources in an environment that already has this imag
 ## Build
 
 ```bash
-bash recipes/nekrs/build.sh
+bash recipes/nekrs/setup/build.sh
 ```
 
 Use `OCCA_ENABLE_HIP=ON`, `OCCA_ENABLE_CUDA=OFF`, `OCCA_ENABLE_DPCPP=OFF`, `ENABLE_HYPRE_GPU=OFF`, with ADIOS/CVODE/CPPTRACE OFF. MPI C/C++/Fortran compilers are the image's `mpicc`, `mpicxx` and `mpif77`. Mount sources read-only and build/install directories from runtime storage. Use 2 parallel jobs and a 900-second build limit.

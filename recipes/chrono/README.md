@@ -23,7 +23,7 @@ Prepare [common runtime storage](../README.md), CMake≥3.24, Ninja, a C++17 com
 ## Build
 
 ```bash
-bash recipes/chrono/build.sh
+bash recipes/chrono/setup/build.sh
 ```
 
 Sources are stored in `upstream/chrono` and builds in `build/chrono-hip-devel`. The main options are:
@@ -37,7 +37,7 @@ CH_ENABLE_MODULE_DEM=ON
 BUILD_TESTING=OFF
 ```
 
-The script builds `Chrono_fsisph`, `Chrono_dem` and `ChronoModels_robot`, then compiles the bounded executables from `recipes/chrono/smoke` into `build/chrono-smoke-hip`. It uses 2 parallel jobs and a 900-second limit per stage. See [build.sh](build.sh) for compiler and CMake arguments.
+The script builds `Chrono_fsisph`, `Chrono_dem` and `ChronoModels_robot`, then compiles the bounded executables from `recipes/chrono/smoke` into `build/chrono-smoke-hip`. It uses 2 parallel jobs and a 900-second limit per stage. See [build.sh](setup/build.sh) for compiler and CMake arguments.
 
 ## Run
 

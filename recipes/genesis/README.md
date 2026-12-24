@@ -24,7 +24,7 @@ Prepare the Python3.12 prefix described in the [common runtime prerequisites](..
 
 ```bash
 export VERIFIED_GENESIS_AMDGPU_ENV="$EXISTING_GENESIS_PY312_PREFIX"
-bash recipes/genesis/install.sh
+bash recipes/genesis/setup/install.sh
 ```
 
 For a current installation on a clean machine, follow the [official installation guide](https://genesis-world.readthedocs.io/en/latest/user_guide/overview/installation.html). Validate that combination with a bounded scene separately from restoring the exact runtime above.

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
-source "$(dirname "${BASH_SOURCE[0]}")/../../common.sh"
+source "$(dirname "${BASH_SOURCE[0]}")/../../../common.sh"
 recorded_python mjwarp-rocm VERIFIED_MJWARP_ROCM_ENV
 use_sdk
 pin_source https://github.com/AMD-Ecosystem/warp 2e2673bb7b90eaabb9cb89dc1f55a76f61c13aab "$STUDY_STORAGE_ROOT/upstream/warp-amd"

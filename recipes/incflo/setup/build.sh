@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
-source "$(dirname "${BASH_SOURCE[0]}")/../common.sh"
+source "$(dirname "${BASH_SOURCE[0]}")/../../common.sh"
 use_sdk
 pin_source https://github.com/AMReX-Fluids/incflo ccb90bc41d9def18dddc4e1c4122a7d517add630 "$STUDY_STORAGE_ROOT/upstream/incflo"
 pin_source https://github.com/AMReX-Codes/amrex 7f2fecd4adefeb6bcbc2a6d87243f062da0ef912 "$STUDY_STORAGE_ROOT/upstream/amrex"

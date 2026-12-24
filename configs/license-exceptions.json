@@ -11,12 +11,12 @@
       "upstream_copyright": "Project Chrono Development Team"
     },
     {
-      "file": "recipes/genesis/smoke_rigid.py",
+      "file": "recipes/genesis/simulation/smoke_rigid.py",
       "license": "Apache-2.0",
       "upstream_copyright": "Genesis World contributors"
     },
     {
-      "file": "recipes/genesis/smoke_fluid.py",
+      "file": "recipes/genesis/simulation/smoke_fluid.py",
       "license": "Apache-2.0",
       "upstream_copyright": "Genesis World contributors"
     }

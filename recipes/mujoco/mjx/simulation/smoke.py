@@ -21,7 +21,7 @@ assert len(devices)==1, 'Exactly one isolated GPU required'
 device=devices[0]
 assert 'ROCM' in backend.platform_version.upper(), 'ROCm backend required'
 assert os.environ.get('STUDY_AMD_NAME', '8060S') in device.device_kind or os.environ.get('STUDY_AMD_ARCH', 'gfx1151') in device.device_kind, 'Unexpected AMD device'
-model=mujoco.MjModel.from_xml_path(str(Path(__file__).resolve().parents[3]/'configs/freefall.xml'))
+model=mujoco.MjModel.from_xml_path(str(Path(__file__).resolve().parents[4]/'configs/freefall.xml'))
 cpu=mujoco.MjData(model);reference=[]
 for _ in range(500):
     mujoco.mj_step(model,cpu);reference.append([float(cpu.qpos[2]),float(cpu.qvel[2])])

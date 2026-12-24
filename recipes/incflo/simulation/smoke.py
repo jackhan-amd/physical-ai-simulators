@@ -11,7 +11,7 @@ import time
 import uuid
 import numpy as np
 p=argparse.ArgumentParser();p.add_argument('--binary',type=Path,required=True);p.add_argument('--backend',choices=('cpu','hip','cuda'),required=True);p.add_argument('--steps',type=int,choices=(10,50),default=10)
-a=p.parse_args();base=Path(__file__).resolve().parents[2]
+a=p.parse_args();base=Path(__file__).resolve().parents[3]
 root=Path(os.environ['STUDY_PRIVATE_ROOT'])/'artifacts'/('incflo_'+uuid.uuid4().hex);root.mkdir(parents=True)
 name=ctypes.create_string_buffer(256);count=ctypes.c_int()
 if a.backend=='hip':

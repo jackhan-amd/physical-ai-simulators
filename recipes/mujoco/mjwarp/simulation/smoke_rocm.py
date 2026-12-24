@@ -20,7 +20,7 @@ device = wp.get_device('cuda:0')
 assert device.is_hip and expected_name in device.name and device.arch_str.split(':')[0] == expected_arch
 wp.set_device(device)
 started = time.perf_counter()
-model = mujoco.MjModel.from_xml_path(str(Path(__file__).resolve().parents[3] / 'configs/freefall.xml'))
+model = mujoco.MjModel.from_xml_path(str(Path(__file__).resolve().parents[4] / 'configs/freefall.xml'))
 cpu = mujoco.MjData(model)
 reference = []
 for _ in range(500):

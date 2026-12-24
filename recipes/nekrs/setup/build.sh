@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
-source "$(dirname "${BASH_SOURCE[0]}")/../common.sh"
+source "$(dirname "${BASH_SOURCE[0]}")/../../common.sh"
 pin_source https://github.com/Nek5000/nekRS 96b3cf9e5bacede16568826c04a21bc0fe50dc7d "$STUDY_STORAGE_ROOT/upstream/nekrs"
 # 기존 Docker daemon과 고정 digest image를 사용한다. driver/daemon 설정은 변경하지 않는다.
 docker image inspect sha256:4fa5bc9c24d25ef7e0fe38b23fc5f2b27fc986177bd2f9e496997bcf5af03871 > "$STUDY_PRIVATE_ROOT/nekrs-image-replay.json"

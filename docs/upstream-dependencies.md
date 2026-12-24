@@ -27,7 +27,7 @@ with another revision/origin or local changes are preserved and rejected. A fail
 download leaves its staging directory for inspection. There is no implicit bulk fetch.
 
 ```text
-robotics-simulators/                 project checkout
+physical-ai-simulators/                 project checkout
   recipes/, tools/, tools/ tracked harness and adapted examples
   configs/upstream-sources.json     tracked dependency URLs and commits
   .runtime/                        local runtime files; Git ignored

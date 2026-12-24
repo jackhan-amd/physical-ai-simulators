@@ -21,7 +21,7 @@ if a.backend=='hip':
 start=time.perf_counter();ti.init(arch=arch,device_memory_GB=.125,cpu_max_num_threads=1,kernel_profiler=True,offline_cache=False)
 assert ti.lang.impl.current_cfg().arch==arch
 if a.backend=='hip':
- sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'_shared'))
+ sys.path.insert(0,str(Path(__file__).resolve().parents[2]/'_shared'))
  from proc_maps import library_paths
  paths=library_paths(Path('/proc/self/maps').read_text(),'libamdhip64.so');assert len(paths)==1
  path=Path(next(iter(paths)));print('FLUIDLAB_RUNTIME_RECEIPT_JSON:'+json.dumps(dict(path=str(path),sha256=hashlib.sha256(path.read_bytes()).hexdigest(),hip_runtime_version=hip_runtime_version)),flush=True)

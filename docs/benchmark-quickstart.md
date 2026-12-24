@@ -11,8 +11,8 @@ upstream payloads, models, private logs or an AMD driver installation.
 ## 1. Clone and select a target
 
 ```bash
-git clone https://github.com/jackhan-amd/robotics-simulators.git
-cd robotics-simulators
+git clone https://github.com/jackhan-amd/physical-ai-simulators.git
+cd physical-ai-simulators
 python3 -m simulators list
 python3 -m simulators check
 ```
@@ -20,7 +20,7 @@ python3 -m simulators check
 The measured target was one MI355X/gfx950 with 288 GiB VRAM, Ubuntu 24.04.5
 and Python 3.12.3. Preserve the installed driver and use isolated user prefixes.
 Read the locally generated version snapshot (`report/evidence/software-observations.json`) and
-[per-engine preparation](../docs/benchmark-recipes.md). The original core recipe smokes
+[per-engine preparation](benchmark-recipes.md). The original core recipe smokes
 retain their reviewed gfx1151 target; use the study adapters for MI355X.
 
 ## 2. Configure configured runtime storage
@@ -66,7 +66,7 @@ python3 tools/run.py setup_remote.py
 used for sanity checks; it does not install CPU-only simulators. Record tool
 versions after setup. Some dependencies are large; prepare one engine at a time.
 
-Use [engine benchmark recipes](../docs/benchmark-recipes.md) for exact engine commands and source pins.
+Use [engine benchmark recipes](benchmark-recipes.md) for exact engine commands and source pins.
 `tools/runtime/install_gpu.py` prepares supported Python backends in isolated prefixes;
 `tools/runtime/build_engine.py` provides gfx950 native build adapters. MJX Humanoid uses
 matched JAX/jaxlib/PJRT/plugin 0.12.0 and the isolated ROCm 7.14.1 loader:
@@ -130,5 +130,5 @@ From the configured client checkout, `python tools/run.py refresh_gpu_report.py 
 collects evidence and rebuilds an existing reviewed report package. A fresh code
 clone does not contain the private report Markdown or raw history: results can be
 inspected directly from receipts, or an independently supplied customer results
-ZIP can be rebuilt with the offline commands in [docs/benchmark-tools.md](../docs/benchmark-tools.md).
+ZIP can be rebuilt with the offline commands in [docs/benchmark-tools.md](benchmark-tools.md).
 Never label new runs PASS solely because a process exited successfully.

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
-source "$(dirname "${BASH_SOURCE[0]}")/../common.sh"
+source "$(dirname "${BASH_SOURCE[0]}")/../../common.sh"
 use_sdk
 pin_source https://github.com/projectchrono/chrono 6f4004c358e5d0029aa3e39fc5ed13d66216f494 "$STUDY_STORAGE_ROOT/upstream/chrono"
 pin_source https://gitlab.com/libeigen/eigen 3147391d946bb4b6c68edd901f2add6ac1f31f8c "$STUDY_STORAGE_ROOT/upstream/eigen"

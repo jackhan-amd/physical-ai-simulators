@@ -39,7 +39,7 @@ MuJoCo packages for GPU sanity checks are available from public PyPI. To restore
 ```bash
 # Example: the reviewed Genesis prefix is stored elsewhere.
 export VERIFIED_GENESIS_AMDGPU_ENV="$EXISTING_GENESIS_PY312_PREFIX"
-bash recipes/genesis/install.sh
+bash recipes/genesis/setup/install.sh
 ```
 
 If `venvs/<engine>/bin/python` already exists, the installer uses it. Check the backend and numerical results with a bounded scene after copying. This procedure restores an existing runtime; it does not establish a clean-machine installation of the exact GPU wheels from a public index.

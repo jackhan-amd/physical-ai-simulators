@@ -37,8 +37,8 @@ def customer_copy(text):
     plan=json.loads((ROOT/'configs/benchmarks/report-plan.json').read_text(encoding='utf-8'))
     engines={e['title']:e for e in plan['engines']}
     output=[parts[0]]
-    common="""git clone https://github.com/jackhan-amd/robotics-simulators.git
-cd robotics-simulators
+    common="""git clone https://github.com/jackhan-amd/physical-ai-simulators.git
+cd physical-ai-simulators
 export LAB_ROOT="/path/to/benchmark-runtime"
 export STUDY_STORAGE_ROOT="$LAB_ROOT/storage"
 export STUDY_WORKTREE="$PWD"

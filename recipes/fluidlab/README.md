@@ -17,7 +17,7 @@ Physics ran on the **GPU of the same MI355X server** where FluidLab was installe
 | seed / control | 0 / stationary agent, zero action |
 | Execution scope | forward TaichiEnv.step; excludes loss, gradients, optimizer and renderer |
 
-The public repository includes the [execution adapter](../../recipes/fluidlab/benchmarks/provided_fluidlab_model.py), [timing code](../../tools/benchmarks/provided_replicas.py), [execution coordinator](../../tools/benchmarks/provided_replicas_suite.py), setup and compatibility tools, and configuration. **The complete FluidLab engine source is not committed here.** It is obtained as the upstream dependency described below. This distinction concerns source distribution and file layout, not where computation runs.
+The public repository includes the [execution adapter](benchmarks/provided_fluidlab_model.py), [timing code](../../tools/benchmarks/provided_replicas.py), [execution coordinator](../../tools/benchmarks/provided_replicas_suite.py), setup and compatibility tools, and configuration. **The complete FluidLab engine source is not committed here.** It is obtained as the upstream dependency described below. This distinction concerns source distribution and file layout, not where computation runs.
 
 ## Reviewed gfx1151 MPM core smoke
 
@@ -46,7 +46,7 @@ These instructions apply to environments with an authorized source/runtime whose
 
 ```bash
 export STUDY_FLUIDLAB_SOURCE="$LICENSED_LOCAL_FLUIDLAB_SOURCE"
-bash recipes/fluidlab/check-prerequisites.sh
+bash recipes/fluidlab/setup/check-prerequisites.sh
 python3 -m simulators smoke fluidlab-mpm --execute
 ```
 

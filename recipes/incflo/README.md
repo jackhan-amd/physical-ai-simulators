@@ -27,7 +27,7 @@ Run Eulerian incompressible CFD on a small 2D grid. This workload does not provi
 Use the HIP SDK, CMake and Ninja from the [common prerequisites](../README.md).
 
 ```bash
-bash recipes/incflo/build.sh
+bash recipes/incflo/setup/build.sh
 ```
 
 The main options are `INCFLO_HIP=ON`, `INCFLO_DIM=2`, `INCFLO_MPI=OFF`, `INCFLO_OMP=OFF`, `INCFLO_EB=OFF` and `AMReX_AMD_ARCH=gfx1151`. Set `AMREX_HOME` and `AMREX_HYDRO_HOME` to their pinned checkouts. The output binary is `build/incflo-hip-devel/incflo.ex`.

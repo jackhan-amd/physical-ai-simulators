@@ -14,7 +14,7 @@ Provide the Python3.12 runtime and HIP SDK from the [common prerequisites](../..
 ```bash
 export VERIFIED_MJWARP_ROCM_ENV="$EXISTING_MJWARP_PY312_PREFIX"
 # Also provide ROCM_PATH or VERIFIED_ROCM_BUILD_ENV.
-bash recipes/mujoco/mjwarp/build.sh
+bash recipes/mujoco/mjwarp/setup/build.sh
 ```
 
 The Warp build uses `--hip-arch=gfx1151 --jobs=2 --no-use-libmathdx` with a 300-second build limit. It installs into the dedicated venv and leaves the original dependency prefix unchanged.

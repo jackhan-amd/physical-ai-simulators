@@ -8,7 +8,7 @@ Follow the [common ROCm runtime prerequisites](../../README.md#rocm-runtime). Us
 
 ```bash
 export VERIFIED_MUJOCO_MJX_ROCM_ENV="$EXISTING_MJX_PY312_PREFIX"
-bash recipes/mujoco/mjx/install.sh
+bash recipes/mujoco/mjx/setup/install.sh
 ```
 
 Use the loader libraries from the recorded environment. The execution manifest selects `compat/rocm7.14` and the existing SDK library paths. The Genesis/SDK prefix providing those libraries is part of the common runtime prerequisites.
