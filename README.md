@@ -1,4 +1,4 @@
-# Robotics simulators on AMD GPUs
+# Physical AI simulators on AMD GPUs
 
 GPU simulator installation recipes, bounded headless smokes and MI355X
 throughput/scalability benchmarks. Original copyright and third-party notices
