@@ -4,8 +4,10 @@ BAM (Better Actuator Models) describes motor control and friction. It is an
 actuator library used with a physics simulator. This recipe checks BAM separately
 from a robot policy and from Microduck training. It is not a new physics engine.
 
-Status: source audit complete; standalone GPU execution pending. No BAM result is
-included in the validated engine catalog yet.
+Status: independent GPU control/torque checks passed on AMD Instinct with the
+[reviewed configuration](../../configs/bam-verification.json). The mjlab friction
+path and GPU pendulum remain pending. This arithmetic result is separate from
+the validated physics engine catalog.
 
 ## Sources and terms
 
@@ -24,6 +26,8 @@ Choose a dedicated writable runtime root and the architecture of your GPU.
 export BAM_WORK_ROOT="$RUNTIME_ROOT/bam"
 export ROCM_PATH="$ROCM_SDK_ROOT"
 export GPU_ARCH=gfx942
+export PATH="$ROCM_PATH/bin:$PATH"
+export LD_LIBRARY_PATH="$ROCM_PATH/lib:$ROCM_PATH/lib64${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
 python3 recipes/bam/setup/fetch.py --root "$BAM_WORK_ROOT"
 bash recipes/bam/setup/build.sh
 ```
@@ -41,13 +45,27 @@ The solver, motor models and friction equations stay in their upstream sources.
 
 Use the bundled XL330 M6 model and BAM's supplied pendulum implementation.
 A numerical input sweep compares the NumPy reference with the Torch GPU
-actuator control law, torque and friction budget for both XL330 M6 variants. A bounded pendulum rollout then checks finite
-state, motor response and same-scene CPU reference differences. CPU results are
+actuator control law and torque for both XL330 M6 variants. The `math` stage
+also checks the mjlab friction-budget implementation. A bounded pendulum
+rollout then checks finite state, motor response and same-scene CPU reference differences. CPU results are
 sanity checks, labeled CPU_ONLY; they do not establish GPU execution.
 
 ```bash
+"$BAM_WORK_ROOT/env/bin/python" recipes/bam/validation/check.py --device cuda:0 --stage actuator
 "$BAM_WORK_ROOT/env/bin/python" recipes/bam/validation/check.py --device cuda:0 --stage math
 "$BAM_WORK_ROOT/env/bin/python" recipes/bam/validation/check.py --device cuda:0 --stage pendulum
+```
+
+The `actuator` stage imports BAM's core model and actuator code; it does not
+import mjlab or MuJoCo Warp. It can run with BAM, NumPy, colorama and a
+HIP-enabled Torch environment while the full physics stack is being built.
+
+For that independent check, first fetch the pinned sources as above, then set
+`BAM_PYTHON` to an isolated Python 3.12 interpreter with ROCm Torch installed:
+
+```bash
+"$BAM_PYTHON" -m pip install -e "$BAM_WORK_ROOT/sources/bam"
+"$BAM_PYTHON" recipes/bam/validation/check.py --stage actuator --device cuda:0
 ```
 
 The check requires a HIP-enabled Torch runtime and a visible AMD device. Raw

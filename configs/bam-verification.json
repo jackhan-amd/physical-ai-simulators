@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "component": "BAM",
+  "sources": "recipes/bam/sources.json",
+  "backend": "PyTorch ROCm / HIP",
+  "device_family": "AMD Instinct",
+  "software": {
+    "python": "3.12.10",
+    "rocm_sdk": "7.2.1",
+    "torch_distribution": "2.9.1+rocm7.2.1.lw.gitff65f5bc",
+    "torch_module": "2.9.1+rocm7.2.1.gitff65f5bc",
+    "bam": "1.0.1",
+    "numpy": "2.2.6"
+  },
+  "adapter": {
+    "path": "recipes/bam/validation/check.py",
+    "sha256": "c9a69c102ff5b00dc96c84ce6178b6b115609f15d35683ca1a4f9ce61efef48c"
+  },
+  "checks": {
+    "actuator_control_and_torque": {
+      "status": "PASS",
+      "models": [
+        {
+          "motor": "xl330",
+          "model": "m6"
+        },
+        {
+          "motor": "xl330m288t-MG",
+          "model": "m6"
+        }
+      ],
+      "samples_per_model": 257,
+      "position_rad": [
+        -0.5,
+        0.5
+      ],
+      "velocity_rad_s": [
+        -4.0,
+        4.0
+      ],
+      "target_position_rad": 0.1,
+      "dt_s": 0.005,
+      "reference": "Native BAM NumPy backend",
+      "tolerance": {
+        "rtol": 2e-05,
+        "atol": 2e-06
+      },
+      "gates": [
+        "HIP-enabled Torch",
+        "GPU-resident control and torque tensors",
+        "finite torque",
+        "NumPy agreement",
+        "zero torque when disabled"
+      ],
+      "max_torque_abs_difference_Nm": 1.7881393432617188e-07
+    },
+    "mjlab_friction_budget": {
+      "status": "PENDING"
+    },
+    "pendulum_gpu_dynamics": {
+      "status": "PENDING"
+    }
+  },
+  "scope": "Independent actuator arithmetic only. This does not establish GPU physics, trained gait quality, motor identification or real-robot transfer."
+}

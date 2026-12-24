@@ -8,12 +8,12 @@ from bam.actuator import TorchBackend
 
 
 def main():
- p=argparse.ArgumentParser();p.add_argument('--device',default='cuda:0');p.add_argument('--stage',choices=['math','pendulum'],default='math');args=p.parse_args()
+ p=argparse.ArgumentParser();p.add_argument('--device',default='cuda:0');p.add_argument('--stage',choices=['actuator','math','pendulum'],default='math');args=p.parse_args()
  assert args.device.startswith('cuda') and torch.version.hip and torch.cuda.is_available(),'HIP GPU required; CPU fallback is not accepted'
  torch.cuda.set_device(args.device)
  result={'device':str(torch.cuda.get_device_name()),'torch':torch.__version__,'hip':torch.version.hip,'stage':args.stage,'status':'PENDING_VALIDATION'}
  records=[]
- if args.stage=='math':
+ if args.stage in {'actuator','math'}:
   # Deterministic diagnostic inputs; these are not recorded hardware trajectories.
   for motor in ['xl330','xl330m288t-MG']:
    ref=load_model(motor_name=motor,model='m6');gpu=load_model(motor_name=motor,model='m6');gpu.actuator.backend=TorchBackend()
@@ -23,17 +23,20 @@ def main():
    cg=gpu.actuator.compute_control(tg,qg,vg,0.005);torque=gpu.actuator.compute_torque(cg,True,qg,vg)
    assert cg.is_cuda and torque.is_cuda
    np.testing.assert_allclose(cg.cpu().numpy(),c,rtol=2e-5,atol=2e-6);np.testing.assert_allclose(torque.cpu().numpy(),t,rtol=2e-5,atol=2e-6)
-   from bam.mjlab import BamActuator
-   external=np.linspace(-0.2,0.2,257,dtype=np.float32)
-   fref,_=ref.compute_frictions(t,external,dq)
-   coeff=torch.exp(-(torch.abs(vg/gpu.dtheta_stribeck.value)**gpu.alpha.value))
-   fg=BamActuator._compute_friction_budget(SimpleNamespace(_bam_model=gpu),torque,torch.as_tensor(external,device=args.device),coeff)
-   np.testing.assert_allclose(fg.cpu().numpy(),fref,rtol=2e-5,atol=2e-6)
-   assert torch.isfinite(fg).all().item() and torch.all(fg>=0).item()
+   friction_error=None
+   if args.stage=='math':
+    from bam.mjlab import BamActuator
+    external=np.linspace(-0.2,0.2,257,dtype=np.float32)
+    fref,_=ref.compute_frictions(t,external,dq)
+    coeff=torch.exp(-(torch.abs(vg/gpu.dtheta_stribeck.value)**gpu.alpha.value))
+    fg=BamActuator._compute_friction_budget(SimpleNamespace(_bam_model=gpu),torque,torch.as_tensor(external,device=args.device),coeff)
+    np.testing.assert_allclose(fg.cpu().numpy(),fref,rtol=2e-5,atol=2e-6)
+    assert torch.isfinite(fg).all().item() and torch.all(fg>=0).item()
+    friction_error=float(np.max(np.abs(fg.cpu().numpy()-fref)))
    off=gpu.actuator.compute_torque(cg,False,qg,vg);assert torch.count_nonzero(off).item()==0
    assert torch.isfinite(torque).all().item()
-   records.append({'motor':motor,'model':'m6','samples':257,'max_friction_abs_error':float(np.max(np.abs(fg.cpu().numpy()-fref))),'max_torque_abs_error':float(np.max(np.abs(torque.cpu().numpy()-t))),'voltage_unit':'V','torque_unit':'Nm'})
-  result['status']='ACTUATOR_MATH_PASS'
+   records.append({'motor':motor,'model':'m6','samples':257,'max_friction_abs_error':friction_error,'max_torque_abs_error':float(np.max(np.abs(torque.cpu().numpy()-t))),'voltage_unit':'V','torque_unit':'Nm'})
+  result['status']='ACTUATOR_MATH_PASS' if args.stage=='math' else 'ACTUATOR_CONTROL_TORQUE_PASS'
  else:
   import warp as wp
   from bam.mjlab import Simulator as GPUSimulator
