@@ -1,0 +1,119 @@
+{
+  "projects": {
+    "mujoco": {
+      "kind": "simulator",
+      "role": "physics_engine",
+      "domains": [
+        "robotics",
+        "physics"
+      ],
+      "families": [],
+      "physics": [
+        "rigid_body"
+      ]
+    },
+    "genesis": {
+      "kind": "simulator",
+      "role": "physics_engine",
+      "domains": [
+        "robotics",
+        "physics"
+      ],
+      "families": [],
+      "physics": [
+        "rigid_body",
+        "fluid",
+        "particles",
+        "sph",
+        "mpm"
+      ]
+    },
+    "chrono": {
+      "kind": "simulator",
+      "role": "physics_engine",
+      "domains": [
+        "physics"
+      ],
+      "families": [],
+      "physics": [
+        "fluid",
+        "particles",
+        "granular",
+        "sph",
+        "dem"
+      ]
+    },
+    "incflo": {
+      "kind": "simulator",
+      "role": "physics_engine",
+      "domains": [
+        "physics"
+      ],
+      "families": [],
+      "physics": [
+        "fluid",
+        "cfd"
+      ]
+    },
+    "nekrs": {
+      "kind": "simulator",
+      "role": "physics_engine",
+      "domains": [
+        "physics"
+      ],
+      "families": [],
+      "physics": [
+        "fluid",
+        "cfd"
+      ]
+    },
+    "fluidlab": {
+      "kind": "simulator",
+      "role": "physics_engine",
+      "domains": [
+        "physics"
+      ],
+      "families": [],
+      "physics": [
+        "fluid",
+        "particles",
+        "mpm"
+      ]
+    },
+    "instinct": {
+      "kind": "simulator",
+      "role": "physics_engine",
+      "domains": [
+        "robotics"
+      ],
+      "families": [],
+      "physics": [
+        "rigid_body"
+      ]
+    },
+    "taichi": {
+      "kind": "simulator",
+      "role": "physics_engine",
+      "domains": [
+        "physics"
+      ],
+      "families": [],
+      "physics": [
+        "fluid",
+        "particles",
+        "mpm"
+      ]
+    },
+    "gsplat": {
+      "kind": "rendering",
+      "role": "renderer",
+      "domains": [
+        "rendering"
+      ],
+      "families": [],
+      "physics": [
+        "gaussian_rasterization"
+      ]
+    }
+  }
+}
