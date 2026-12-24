@@ -1,0 +1,24 @@
+{
+  "patches": [
+    {
+      "source": "bam",
+      "patch": "setup/patches/bam-m6-parity.patch",
+      "sha256": "f1f085f23cffaae2776235454795cdc2276108328f088a1c46465a44c99c62fe",
+      "scope": "Restore NumPy parity for M6 opposing-torque and equality branches."
+    },
+    {
+      "source": "mjlab",
+      "patch": "setup/patches/mjlab-warp-api-workspace.patch",
+      "sha256": "a821ca477cbcfcbaadaa76f5029c7c58b25b3b0c320e2a3c33136b5a9ce6c596",
+      "scope": "Use the public Warp driver API and allocate persistent solver workspace before capture."
+    },
+    {
+      "source": "mujoco_warp",
+      "patch": "setup/patches/mjwarp-outer-capture.patch",
+      "sha256": "5cb14127ed3d80baf41de52ee61b1009debeb020b3cd516cff84037762186ef4",
+      "scope": "Recognize external graph capture and prevent nested adaptive step graphs."
+    }
+  ],
+  "graph_mode": "WP_HIP_GRAPH_ENABLE=1",
+  "scope": "Pinned Microduck compatibility stack; not the independent BAM main actuator suite."
+}

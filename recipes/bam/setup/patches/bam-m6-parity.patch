@@ -1,0 +1,23 @@
+diff --git a/bam/mjlab.py b/bam/mjlab.py
+index c7cdbf8..ea79b8e 100644
+--- a/bam/mjlab.py
++++ b/bam/mjlab.py
+@@ -468,7 +468,8 @@ class BamActuator(Actuator):
+                         abs_ext = torch.abs(external_torque)
+                         abs_mot = torch.abs(motor_torque)
+                         drive_mask = (abs_mot > abs_ext).to(motor_torque.dtype)
+-                        backdrive_mask = 1.0 - drive_mask
++                        backdrive_mask = (abs_ext > abs_mot).to(motor_torque.dtype)
++                        opposed = (torch.sign(external_torque) != torch.sign(motor_torque)).to(motor_torque.dtype)
+                         quad_term = (
+                             drive_mask
+                             * bam.load_friction_external_quad.value
+@@ -477,7 +478,7 @@ class BamActuator(Actuator):
+                             * bam.load_friction_motor_quad.value
+                             * abs_mot**2
+                         )
+-                        frictionloss = frictionloss + stribeck_coeff * quad_term
++                        frictionloss = frictionloss + stribeck_coeff * quad_term * opposed
+             else:
+                 # m3/m4 — non-directional gearbox torque
+                 gearbox_torque = torch.abs(external_torque - motor_torque)

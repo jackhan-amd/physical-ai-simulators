@@ -1,0 +1,43 @@
+diff --git a/mujoco_warp/_src/forward.py b/mujoco_warp/_src/forward.py
+index d1fc172..5d4a9ef 100644
+--- a/mujoco_warp/_src/forward.py
++++ b/mujoco_warp/_src/forward.py
+@@ -1465,6 +1465,7 @@ def step(m: Model, d: Data):
+   _use_graph = (
+     hasattr(d, "_hip_graphs")
+     and _hip_graph_enabled
++    and not wp.get_stream().is_capturing
+     and not _hip_graph_capture_disabled(m, d)
+   )
+ 
+diff --git a/mujoco_warp/_src/solver.py b/mujoco_warp/_src/solver.py
+index 217aa82..a8e909c 100644
+--- a/mujoco_warp/_src/solver.py
++++ b/mujoco_warp/_src/solver.py
+@@ -3339,7 +3339,7 @@ def _solver_iteration(
+     # Default stream: constraint update (reads Jaref from linesearch)
+     # Incremental H is only valid for non-elliptic cones.
+     _update_constraint(m, d, ctx, track_changes=incremental)
+-    if not getattr(d, "_hip_graph_capturing", False) and hasattr(d, "_stream_cg"):
++    if not (getattr(d, "_hip_graph_capturing", False) or wp.get_stream().is_capturing) and hasattr(d, "_stream_cg"):
+       wp.synchronize_stream(d._stream_cg)  # sync before solve_beta needs prev_grad
+   else:
+     if m.opt.solver == types.SolverType.CG:
+@@ -3494,7 +3494,7 @@ def _solve(m: types.Model, d: types.Data, ctx: SolverContext):
+     N_CHECK = max(1, int(os.environ.get("MJW_SOLVER_NCHECK", "3")))
+     _dev = wp.get_device()
+     # AMD: skip D2H sync during hipGraph capture (synchronize_stream forbidden)
+-    _in_capture = getattr(d, "_hip_graph_capturing", False)
++    _in_capture = (getattr(d, "_hip_graph_capturing", False) or wp.get_stream().is_capturing)
+     # The pinned buffer is normally pre-allocated in put_data (outside any
+     # capture window). Only lazily allocate here as a fallback, and never while
+     # a graph is being captured — pinned allocation during capture is illegal.
+@@ -3575,7 +3575,7 @@ def _solve_islands(m: types.Model, d: types.Data, ctx: IslandSolverContext):
+     _dev = wp.get_device()
+     for i in range(m.opt.iterations):
+       _solver_iteration_island(m, d, ctx, nsolving)
+-      if not getattr(d, "_hip_graph_capturing", False) and (i + 1) % N_CHECK == 0:
++      if not (getattr(d, "_hip_graph_capturing", False) or wp.get_stream().is_capturing) and (i + 1) % N_CHECK == 0:
+         wp.copy(d._nsolving_host_island, nsolving)
+         wp.synchronize_stream(_dev)  # stream-scoped sync: ~2µs
+         if d._nsolving_host_island.numpy()[0] == 0:

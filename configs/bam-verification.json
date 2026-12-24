@@ -56,10 +56,44 @@
       "input_kind": "deterministic diagnostic sweep"
     },
     "mjlab_friction_budget": {
-      "status": "PENDING"
+      "status": "PASS_WITH_DECLARED_COMPATIBILITY_PATCH",
+      "models": [
+        "xl330/m6",
+        "xl330m288t-MG/m6"
+      ],
+      "samples_per_model": 257,
+      "reference": "Native NumPy M6 equations",
+      "rtol": 2e-05,
+      "atol": 2e-06,
+      "max_abs_difference": 4.470348358154297e-08,
+      "note": "Legacy GPU M6 quadratic conditions are backported from the current NumPy/upstream behavior; tolerance unchanged."
     },
     "pendulum_gpu_dynamics": {
-      "status": "PENDING"
+      "status": "BOUNDED_GPU_SMOKE_PASS",
+      "scene": "bam.testbench_mujoco.Pendulum",
+      "envs": 2,
+      "steps": 64,
+      "dt_s": 0.005,
+      "mass_kg": 0.05,
+      "arm_mass_kg": 0.01,
+      "length_m": 0.1,
+      "firmware_kp": 32.0,
+      "supply_voltage_V": 5.0,
+      "target_position_rad": 0.1,
+      "reference_backend": "Native CPU MuJoCo, sanity check only",
+      "position_max_abs_difference_rad": 4.066256224177778e-05,
+      "gates": [
+        "HIP GPU execution",
+        "Finite positions and velocities",
+        "Nonzero motor response",
+        "Identical replicated worlds",
+        "Same-scene CPU reference inspected"
+      ],
+      "gpu_trace": {
+        "tool": "rocprofv3",
+        "kernel_dispatches": 141904
+      },
+      "scope": "Bounded supplied pendulum only. No motor identification, general dynamics equivalence, real-robot validation or throughput claim."
     },
     "upstream_actuator_suite": {
       "status": "PASS",
@@ -83,5 +117,6 @@
       ]
     }
   },
-  "scope": "Independent actuator arithmetic only. This does not establish GPU physics, trained gait quality, motor identification or real-robot transfer."
+  "scope": "Independent core actuator arithmetic, provided upstream actuator suite, and the bounded supplied pendulum using declared integration patches. Robot gait quality, hardware identification and scaling remain separate.",
+  "integration_compatibility": "recipes/bam/compatibility.json"
 }

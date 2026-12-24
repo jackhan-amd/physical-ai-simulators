@@ -5,9 +5,10 @@ actuator library used with a physics simulator. This recipe checks BAM separatel
 from a robot policy and from Microduck training. It is not a new physics engine.
 
 Status: independent GPU control/torque checks passed on AMD Instinct with the
-[reviewed configuration](../../configs/bam-verification.json). The mjlab friction
-path and GPU pendulum remain pending. This arithmetic result is separate from
-the validated physics engine catalog.
+[reviewed configuration](../../configs/bam-verification.json). With the declared
+compatibility patches, the M6 friction comparison and
+provided GPU pendulum also passed their bounded checks. BAM remains an actuator
+component, separate from the physics engine catalog.
 
 ## Sources and terms
 
@@ -15,14 +16,15 @@ the validated physics engine catalog.
 bundled motor parameters and pendulum testbench. This recipe pins the
 `xl330m288t-mg-rl` branch used by Microduck. Branches can expose different APIs;
 see [sources.json](sources.json) for exact commits. BAM, mjlab, Warp and MuJoCo
-Warp retain their Apache-2.0 licenses. No upstream implementation is vendored.
+Warp retain their Apache-2.0 licenses. Only declared compatibility diffs are included; runtime implementations remain
+in their external source checkouts.
 
 ## Version tracks
 
 | Track | Source | Verified scope |
 |---|---|---|
 | Upstream BAM 1.2.0 | Pinned `main` | Provided actuator suite: 82 passed, including 14 GPU parity cases |
-| Microduck dependency BAM 1.0.1 | Pinned `xl330m288t-mg-rl` | XL330 M6 control/torque check on GPU |
+| Microduck dependency BAM 1.0.1 | Pinned `xl330m288t-mg-rl` | Bounded control, friction and GPU pendulum checks with declared patches |
 
 The current upstream mjlab extra targets mjlab 1.6.1 and a newer MuJoCo stack.
 The full build below targets Microduck's mjlab 1.3.0 dependency instead. The
@@ -39,7 +41,9 @@ export BAM_WORK_ROOT="$RUNTIME_ROOT/bam"
 export ROCM_PATH="$ROCM_SDK_ROOT"
 export GPU_ARCH=gfx942
 export PATH="$ROCM_PATH/bin:$PATH"
-export LD_LIBRARY_PATH="$ROCM_PATH/lib:$ROCM_PATH/lib64${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+export CXX_RUNTIME_LIB_DIR="$(dirname "$(g++ -print-file-name=libstdc++.so)")"
+export ATOMIC_RUNTIME_LIB_DIR="$(dirname "$(g++ -print-file-name=libatomic.so.1)")"
+export LD_LIBRARY_PATH="$CXX_RUNTIME_LIB_DIR:$ATOMIC_RUNTIME_LIB_DIR:$ROCM_PATH/lib:$ROCM_PATH/lib64${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
 python3 recipes/bam/setup/fetch.py --root "$BAM_WORK_ROOT"
 bash recipes/bam/setup/build.sh
 ```
@@ -110,3 +114,50 @@ This suite passed on AMD Instinct with ROCm 7.2.1 and Torch 2.9.1. It includes
 upstream test context under the [original Apache-2.0 license](validation/BAM-LICENSE.txt).
 
 The test change is submitted as [Rhoban/BAM PR #37](https://github.com/Rhoban/bam/pull/37).
+
+## Pinned compatibility changes
+
+The [patch manifest](compatibility.json) records the changes required by the
+Microduck dependency stack. `setup/build.sh` applies them before installation:
+
+- The legacy BAM M6 GPU friction budget now uses the same opposing-torque and
+  equality conditions as its NumPy reference. These conditions are already
+  present in current upstream BAM.
+- mjlab uses Warp's public driver-version API. Persistent AMD solver workspace
+  is allocated outside graph capture so it survives model-field recapture.
+- MuJoCo Warp recognizes an outer capture and records the original step body
+  into it. This prevents nested adaptive step graphs and host synchronization
+  during capture. Solver iterations and convergence masks are retained.
+
+Set `WP_HIP_GRAPH_ENABLE=1` for the supplied AMD graph-compatible stream path.
+The build selects the C++ runtime from the active `g++` installation. This
+avoids linking newer compiler objects against an older system libstdc++.
+`uv --no-sources` keeps the explicitly selected AMD ports from being replaced
+by upstream CUDA-oriented source declarations.
+
+```bash
+export WP_HIP_GRAPH_ENABLE=1
+python3 recipes/bam/setup/apply_compat.py --root "$BAM_WORK_ROOT"
+```
+
+Fetch pristine pinned sources before the first patch application. The patch
+helper accepts an already applied declared patch and never resets a checkout.
+These changes are specific to the pinned integration. The separate BAM 1.2.0
+actuator-suite result uses the upstream implementation unchanged.
+
+## Reviewed bounded results
+
+Both XL330 M6 variants passed the GPU friction-budget comparison with the native
+NumPy equations at the original tolerances. The largest absolute difference was
+4.47e-8. The legacy branch required the explicit M6 parity patch above.
+
+The supplied pendulum completed two GPU worlds and 64 steps at dt 0.005 s with
+finite state, nonzero motor response and agreement between replicated worlds.
+Its maximum position difference from the native CPU MuJoCo sanity reference was
+4.07e-5 rad. A ROCm kernel trace confirmed GPU dispatch. The reviewed mass,
+geometry, firmware gain, voltage and command are in the
+[verification record](../../configs/bam-verification.json).
+
+These checks do not identify physical motors or validate other trajectories,
+long rollouts, robot behavior or performance. The separate Microduck integration
+uses the same declared compatibility stack for its native PPO smoke.

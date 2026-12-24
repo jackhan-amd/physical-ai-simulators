@@ -47,3 +47,5 @@ terms.
 ## BAM integration dependencies
 
 The optional BAM recipe fetches external Apache-2.0 projects: [Rhoban/BAM](https://github.com/Rhoban/bam/blob/xl330m288t-mg-rl/LICENSE), [mjlab](https://github.com/mujocolab/mjlab/blob/v1.3.0/LICENSE), [AMD Warp](https://github.com/AMD-Ecosystem/warp/blob/amd-integration/LICENSE.md) and [AMD MuJoCo Warp](https://github.com/AMD-Ecosystem/mujoco_warp/blob/amd-integration/LICENSE). Their source and parameter files retain upstream notices. The optional actuator test patch includes upstream test context under the [original Apache-2.0 license](recipes/bam/validation/BAM-LICENSE.txt). Motor parameters and library implementations are fetched from upstream.
+
+The BAM integration also includes compatibility diffs for the pinned Apache-2.0 BAM, mjlab and AMD MuJoCo Warp sources. Their original headers and license files remain in the fetched checkouts. The diffs identify the modified lines; the included [Apache-2.0 text](recipes/bam/validation/BAM-LICENSE.txt) applies to upstream patch context.

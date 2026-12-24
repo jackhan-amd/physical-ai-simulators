@@ -1,0 +1,26 @@
+diff --git a/src/mjlab/sim/sim.py b/src/mjlab/sim/sim.py
+index e5b29f4..208ed2b 100644
+--- a/src/mjlab/sim/sim.py
++++ b/src/mjlab/sim/sim.py
+@@ -234,6 +234,12 @@ class Simulation:
+ 
+     On CPU devices or when memory pools are disabled, this is a no-op.
+     """
++    # Persistent AMD solver buffers must outlive every captured graph.
++    if self.use_cuda_graph and self.wp_device.is_hip:
++      from mujoco_warp._src import solver
++
++      with wp.ScopedDevice(self.wp_device):
++        solver._get_cached_solver_context(self.wp_model, self.wp_data)
+     self.step_graph = None
+     self.forward_graph = None
+     self.reset_graph = None
+@@ -423,7 +429,7 @@ class Simulation:
+     if not self.wp_device.is_cuda:
+       return False
+ 
+-    driver_ver = wp.context.runtime.driver_version
++    driver_ver = wp.get_cuda_driver_version()
+     has_mempool = wp.is_mempool_enabled(self.wp_device)
+ 
+     if driver_ver is None:
