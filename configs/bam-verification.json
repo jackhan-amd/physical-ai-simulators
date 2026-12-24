@@ -52,13 +52,35 @@
         "NumPy agreement",
         "zero torque when disabled"
       ],
-      "max_torque_abs_difference_Nm": 1.7881393432617188e-07
+      "max_torque_abs_difference_Nm": 1.7881393432617188e-07,
+      "input_kind": "deterministic diagnostic sweep"
     },
     "mjlab_friction_budget": {
       "status": "PENDING"
     },
     "pendulum_gpu_dynamics": {
       "status": "PENDING"
+    },
+    "upstream_actuator_suite": {
+      "status": "PASS",
+      "bam_source": "bam_upstream in recipes/bam/sources.json",
+      "suite": "tests/test_actuators.py",
+      "patch": "recipes/bam/validation/torch-devices.patch",
+      "patch_sha256": "07dc1ab7b38101a5a7c818d6ec52b5141a99943805ee3eb537424f2017bfb41b",
+      "passed": 82,
+      "gpu_parity_cases": 14,
+      "skipped": 0,
+      "dtype": "float64",
+      "parity_rtol": 1e-12,
+      "parity_atol": 1e-12,
+      "scope": "Provided actuator regression suite, with its Torch parity test parameterized over CPU and GPU. No library implementation changes; no physics acceptance.",
+      "upstream_pull_request": "https://github.com/Rhoban/bam/pull/37",
+      "gates": [
+        "Native supplied test inputs",
+        "CPU and GPU Torch parity",
+        "Results remain on requested device",
+        "82 passed with no skips"
+      ]
     }
   },
   "scope": "Independent actuator arithmetic only. This does not establish GPU physics, trained gait quality, motor identification or real-robot transfer."

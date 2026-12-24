@@ -17,6 +17,18 @@ bundled motor parameters and pendulum testbench. This recipe pins the
 see [sources.json](sources.json) for exact commits. BAM, mjlab, Warp and MuJoCo
 Warp retain their Apache-2.0 licenses. No upstream implementation is vendored.
 
+## Version tracks
+
+| Track | Source | Verified scope |
+|---|---|---|
+| Upstream BAM 1.2.0 | Pinned `main` | Provided actuator suite: 82 passed, including 14 GPU parity cases |
+| Microduck dependency BAM 1.0.1 | Pinned `xl330m288t-mg-rl` | XL330 M6 control/torque check on GPU |
+
+The current upstream mjlab extra targets mjlab 1.6.1 and a newer MuJoCo stack.
+The full build below targets Microduck's mjlab 1.3.0 dependency instead. The
+upstream actuator result does not establish compatibility of its newer physics
+integration with the AMD MuJoCo Warp fork.
+
 ## Build
 
 Provide Linux, Python 3.12, a ROCm SDK with HIP and a compatible C++ compiler.
@@ -72,3 +84,29 @@ The check requires a HIP-enabled Torch runtime and a visible AMD device. Raw
 logs, environment freezes and source snapshots belong in runtime storage.
 A rollout that fails to reach GPU stepping remains pending. Hardware motor
 identification and robot task success require separate evidence.
+
+## Upstream actuator suite on GPU
+
+The [test patch](validation/torch-devices.patch) adds CPU/GPU selection to BAM's
+existing Torch/NumPy parity test. GPU cases skip when a Torch GPU backend is
+unavailable. Results are copied to CPU only for NumPy assertions. The actuator
+implementation and the supplied input fixtures are unchanged.
+
+Fetch the pinned sources first. Use an isolated Python 3.12 environment with
+ROCm Torch, NumPy, colorama and pytest. `PYTHONPATH` selects the upstream checkout
+for this command without replacing the Microduck compatibility package:
+
+```bash
+export BAM_UPSTREAM_SOURCE="$BAM_WORK_ROOT/sources/bam_upstream"
+export BAM_TEST_PATCH="$PWD/recipes/bam/validation/torch-devices.patch"
+git -C "$BAM_UPSTREAM_SOURCE" apply --check "$BAM_TEST_PATCH"
+git -C "$BAM_UPSTREAM_SOURCE" apply "$BAM_TEST_PATCH"
+PYTHONPATH="$BAM_UPSTREAM_SOURCE" "$BAM_PYTHON" -c 'import torch; assert torch.version.hip and torch.cuda.is_available()'
+PYTHONPATH="$BAM_UPSTREAM_SOURCE" "$BAM_PYTHON" -m pytest "$BAM_UPSTREAM_SOURCE/tests/test_actuators.py" -q
+```
+
+This suite passed on AMD Instinct with ROCm 7.2.1 and Torch 2.9.1. It includes
+14 CPU and 14 GPU Torch-parity cases among the 82 checks. The patch contains
+upstream test context under the [original Apache-2.0 license](validation/BAM-LICENSE.txt).
+
+The test change is submitted as [Rhoban/BAM PR #37](https://github.com/Rhoban/bam/pull/37).

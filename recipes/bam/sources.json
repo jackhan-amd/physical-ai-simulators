@@ -19,5 +19,12 @@
     "commit": "7aa9bb8c2d6d926fb60972e3de121893a3d7d6ec",
     "branch": "xl330m288t-mg-rl",
     "version": "1.0.1"
+  },
+  "bam_upstream": {
+    "url": "https://github.com/Rhoban/bam.git",
+    "commit": "a3d02daa3d97c0af5736bc9f47b3209537db7141",
+    "branch": "main",
+    "version": "1.2.0",
+    "role": "Independent upstream actuator tests; not the Microduck compatibility dependency"
   }
 }
